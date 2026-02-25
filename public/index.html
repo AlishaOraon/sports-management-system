@@ -1,0 +1,2647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* (All existing styles remain exactly the same) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #1a237e;
+            --secondary: #00bcd4;
+            --accent: #ff4081;
+            --light: #e8eaf6;
+            --dark: #0d1b36;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+            --indoor: #9c27b0;
+            --outdoor: #009688;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(90deg, var(--primary) 0%, #283593 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo i {
+            color: var(--secondary);
+            font-size: 2.2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .logo h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--secondary), #ffffff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .modules-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            margin-top: 15px;
+        }
+
+        .modules-nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            background: rgba(255, 255, 255, 0.1);
+            margin: 2px;
+            white-space: nowrap;
+        }
+
+        .modules-nav a:hover,
+        .modules-nav a.active {
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 12px rgba(0, 188, 212, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(13, 27, 54, 0.85), rgba(13, 27, 54, 0.9)), url('https://images.unsplash.com/photo-1546519638-68e109498ffc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+            margin-bottom: 2rem;
+            border-radius: 0 0 20px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h2 {
+            font-size: 3.2rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(45deg, var(--secondary), #26c6da);
+            color: white;
+            padding: 1rem 2.2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 15px rgba(0, 188, 212, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 188, 212, 0.6);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, var(--accent), #ff79b0);
+            box-shadow: 0 6px 15px rgba(255, 64, 129, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(45deg, var(--success), #2e7d32);
+            box-shadow: 0 6px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-warning {
+            background: linear-gradient(45deg, var(--warning), #f57c00);
+            box-shadow: 0 6px 15px rgba(255, 152, 0, 0.4);
+        }
+
+        .btn-danger {
+            background: linear-gradient(45deg, var(--danger), #d32f2f);
+            box-shadow: 0 6px 15px rgba(244, 67, 54, 0.4);
+        }
+
+        /* Sports Gallery - SMALL SQUARE IMAGES */
+        .sports-gallery {
+            margin: 3rem 0;
+        }
+
+        .sports-gallery h2 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        @media (max-width: 992px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .gallery-item {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        /* Sports Icon Grid */
+        .sports-icon-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 25px;
+            margin: 3rem 0;
+        }
+
+        @media (max-width: 1200px) {
+            .sports-icon-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .sports-icon-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sports-icon-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .sports-icon-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .sport-icon-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            height: 150px;
+        }
+
+        .sport-icon-card.outdoor {
+            border-top: 5px solid var(--outdoor);
+        }
+
+        .sport-icon-card.indoor {
+            border-top: 5px solid var(--indoor);
+        }
+
+        .sport-icon-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .sport-icon {
+            font-size: 3.5rem;
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .sport-icon-card:hover .sport-icon {
+            transform: scale(1.2) rotate(10deg);
+            color: var(--secondary);
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .content-area {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            padding: 2.5rem;
+            min-height: 600px;
+        }
+
+        .content-area h2 {
+            color: var(--primary);
+            margin-bottom: 1.8rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--light);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+        }
+
+        /* Forms */
+        .form-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-weight: 600;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(0, 188, 212, 0.2);
+        }
+
+        /* Tables */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.8rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 1.2rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .data-table th {
+            background: linear-gradient(90deg, var(--primary), #283593);
+            color: white;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+
+        .data-table tr:hover {
+            background-color: #f5f9ff;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge-admin {
+            background: linear-gradient(45deg, #ff4081, #f50057);
+            color: white;
+        }
+
+        .badge-coach {
+            background: linear-gradient(45deg, #00bcd4, #0097a7);
+            color: white;
+        }
+
+        .badge-player {
+            background: linear-gradient(45deg, #4caf50, #2e7d32);
+            color: white;
+        }
+
+        .badge-pending {
+            background: linear-gradient(45deg, #ff9800, #f57c00);
+            color: white;
+        }
+
+        .badge-active {
+            background: linear-gradient(45deg, #4caf50, #2e7d32);
+            color: white;
+        }
+
+        .badge-inactive {
+            background: linear-gradient(45deg, #9e9e9e, #616161);
+            color: white;
+        }
+
+        .team-badge {
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            line-height: 35px;
+            text-align: center;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .action-buttons .btn {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.9rem;
+        }
+
+        /* Dashboard Cards */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .dashboard-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            padding: 2rem;
+            border: 1px solid #e0e0e0;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .dashboard-card h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid var(--light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stat-item {
+            margin: 1.2rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .stat-value {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--primary);
+        }
+
+        .performance-chart {
+            height: 200px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 10px;
+            margin-top: 1rem;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            padding: 1rem;
+        }
+
+        .chart-bar {
+            width: 30px;
+            background: linear-gradient(to top, var(--secondary), #00acc1);
+            border-radius: 5px 5px 0 0;
+            position: relative;
+        }
+
+        .chart-bar-label {
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        /* Login/Auth */
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 400px;
+        }
+
+        .auth-box {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .auth-box h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+
+        .role-selector {
+            display: flex;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .role-option {
+            flex: 1;
+            padding: 1rem;
+            text-align: center;
+            background: #f5f5f5;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            color: #666;
+        }
+
+        .role-option.active {
+            background: linear-gradient(45deg, var(--secondary), #26c6da);
+            color: white;
+        }
+
+        .role-option:hover {
+            background: #e0e0e0;
+        }
+
+        .role-option.active:hover {
+            background: linear-gradient(45deg, var(--secondary), #26c6da);
+        }
+
+        /* Admin Controls */
+        .admin-controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .modal-header h3 {
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+            transition: all 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--accent);
+            transform: rotate(90deg);
+        }
+
+        /* Stats Cards */
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-card i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .stat-card h3 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p {
+            color: #666;
+            font-weight: 500;
+        }
+
+        /* Sports Category Grid */
+        .sports-category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 2rem;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .category-card i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .category-card h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .category-card p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Hidden content */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .admin-controls {
+                flex-direction: column;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-trophy"></i>
+                <h1>Sports Management System</h1>
+            </div>
+        </div>
+        
+        <!-- All Modules Navigation (Logout added at the end) -->
+        <div class="container">
+            <div class="modules-nav">
+                <a href="#" class="nav-link active" data-section="home"><i class="fas fa-home"></i> Home</a>
+                <a href="#" class="nav-link" data-section="registration"><i class="fas fa-user-plus"></i> Registration</a>
+                <a href="#" class="nav-link" data-section="login"><i class="fas fa-sign-in-alt"></i> Login</a>
+                <a href="#" class="nav-link" data-section="admin"><i class="fas fa-user-shield"></i> Admin</a>
+                <a href="#" class="nav-link" data-section="player"><i class="fas fa-user"></i> Player</a>
+                <a href="#" class="nav-link" data-section="coach"><i class="fas fa-clipboard-list"></i> Coach</a>
+                <a href="#" class="nav-link" data-section="sports"><i class="fas fa-futbol"></i> Sports</a>
+                <a href="#" class="nav-link" data-section="fixtures"><i class="fas fa-calendar-alt"></i> Fixtures</a>
+                <a href="#" class="nav-link" data-section="results"><i class="fas fa-medal"></i> Results</a>
+                <!-- New Logout link -->
+                <a href="#" class="nav-link" data-section="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Sports Management System</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem; max-width: 800px; margin-left: auto; margin-right: auto;">
+                Comprehensive platform for managing all sports activities, players, coaches, fixtures, and results
+            </p>
+            <div style="margin-top: 2rem;">
+                <a href="#" class="btn" id="registerBtn"><i class="fas fa-user-plus"></i> Register Now</a>
+                <a href="#" class="btn btn-secondary" id="loginBtn"><i class="fas fa-sign-in-alt"></i> Login</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sports Gallery - SMALL SQUARE IMAGES (6 total) -->
+    <div class="container sports-gallery">
+        <h2><i class="fas fa-images"></i> Sports Gallery</h2>
+        <div class="gallery-grid" id="sportsGallery">
+            <!-- 6 square images loaded by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Sports Icon Grid -->
+    <div class="container">
+        <h2 style="text-align: center; color: var(--primary); margin-bottom: 2rem;">Our Sports Categories</h2>
+        <div class="sports-icon-grid" id="homeSportsGrid">
+            <!-- Sports icons loaded by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container main-content">
+        <!-- Content Area -->
+        <main class="content-area">
+            <!-- Home Section -->
+            <section id="home" class="content-section active">
+                <h2><i class="fas fa-home"></i> Welcome to Sports Management System</h2>
+                <p>This is a comprehensive sports management platform designed to manage players, coaches, sports events, fixtures, results, and more. Our system provides a complete solution for sports organizations, schools, colleges, and clubs.</p>
+                
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <h3 id="totalUsers">2</h3>
+                        <p>Total Users</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-futbol"></i>
+                        <h3 id="totalSports">12</h3>
+                        <p>Sports Categories</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-calendar-alt"></i>
+                        <h3 id="totalFixtures">2</h3>
+                        <p>Upcoming Matches</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-trophy"></i>
+                        <h3 id="totalResults">2</h3>
+                        <p>Matches Played</p>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 2rem;">
+                    <h3><i class="fas fa-star"></i> Key Features</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+                        <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 10px; border-left: 4px solid var(--secondary);">
+                            <h4 style="color: var(--primary); margin-bottom: 0.5rem;"><i class="fas fa-user-check"></i> Player Management</h4>
+                            <p>Register, track, and manage player profiles, performance, and statistics.</p>
+                        </div>
+                        <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 10px; border-left: 4px solid var(--accent);">
+                            <h4 style="color: var(--primary); margin-bottom: 0.5rem;"><i class="fas fa-clipboard-check"></i> Coach Dashboard</h4>
+                            <p>Manage teams, training schedules, and player development programs.</p>
+                        </div>
+                        <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 10px; border-left: 4px solid var(--success);">
+                            <h4 style="color: var(--primary); margin-bottom: 0.5rem;"><i class="fas fa-calendar-check"></i> Match Scheduling</h4>
+                            <p>Create and manage fixtures, venues, and match timings efficiently.</p>
+                        </div>
+                        <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 10px; border-left: 4px solid var(--warning);">
+                            <h4 style="color: var(--primary); margin-bottom: 0.5rem;"><i class="fas fa-chart-line"></i> Analytics & Results</h4>
+                            <p>Track match results and performance analytics for all sports.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Registration Section -->
+            <section id="registration" class="content-section">
+                <h2><i class="fas fa-user-plus"></i> Registration Module</h2>
+                
+                <div class="form-container">
+                    <form id="registrationForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="regRole"><i class="fas fa-user-tag"></i> Register As</label>
+                                <select id="regRole" required>
+                                    <option value="">Select Role</option>
+                                    <option value="player">Player</option>
+                                    <option value="coach">Coach</option>
+                                    <option value="admin">Administrator</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="fullName"><i class="fas fa-user"></i> Full Name</label>
+                                <input type="text" id="fullName" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                                <input type="email" id="email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="age"><i class="fas fa-birthday-cake"></i> Age</label>
+                                <input type="number" id="age" min="10" max="70" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="sport"><i class="fas fa-running"></i> Preferred Sport</label>
+                                <input type="text" id="sport" list="sportList" placeholder="Type sport name" required>
+                                <datalist id="sportList">
+                                    <option value="Football">
+                                    <option value="Cricket">
+                                    <option value="Hockey">
+                                    <option value="Volleyball">
+                                    <option value="Badminton">
+                                    <option value="Cycling">
+                                    <option value="Baseball">
+                                    <option value="Swimming">
+                                    <option value="Chess">
+                                    <option value="Yoga">
+                                </datalist>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="password"><i class="fas fa-key"></i> Password</label>
+                                <input type="password" id="password" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="confirmPassword"><i class="fas fa-key"></i> Confirm Password</label>
+                                <input type="password" id="confirmPassword" required>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn"><i class="fas fa-user-plus"></i> Register</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Login Section -->
+            <section id="login" class="content-section">
+                <h2><i class="fas fa-sign-in-alt"></i> Login Module</h2>
+                
+                <div class="auth-container">
+                    <div class="auth-box">
+                        <h2>Login to Sports Management System</h2>
+                        
+                        <div class="role-selector">
+                            <div class="role-option active" data-role="player">Player</div>
+                            <div class="role-option" data-role="coach">Coach</div>
+                            <div class="role-option" data-role="admin">Admin</div>
+                        </div>
+                        
+                        <form id="loginForm">
+                            <div class="form-group">
+                                <label for="username"><i class="fas fa-user"></i> Username/Email</label>
+                                <input type="text" id="username" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="loginPassword"><i class="fas fa-key"></i> Password</label>
+                                <input type="password" id="loginPassword" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label style="font-weight: normal;">
+                                    <input type="checkbox"> Remember me
+                                </label>
+                            </div>
+                            
+                            <button type="submit" class="btn" style="width: 100%;"><i class="fas fa-sign-in-alt"></i> Login</button>
+                        </form>
+                        
+                        <p style="text-align: center; margin-top: 1.5rem;">Don't have an account? <a href="#" id="goToRegister" style="color: var(--secondary); font-weight: 600;">Register here</a></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Admin Section -->
+            <section id="admin" class="content-section">
+                <h2><i class="fas fa-user-shield"></i> Admin Dashboard</h2>
+                
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <h3 id="adminTotalUsers">2</h3>
+                        <p>Total Users</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-futbol"></i>
+                        <h3 id="adminTotalSports">12</h3>
+                        <p>Sports Categories</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-calendar-alt"></i>
+                        <h3 id="adminTotalFixtures">2</h3>
+                        <p>Upcoming Fixtures</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-trophy"></i>
+                        <h3 id="adminTotalResults">2</h3>
+                        <p>Matches Played</p>
+                    </div>
+                </div>
+                
+                <div class="admin-controls">
+                    <button class="btn" onclick="openModal('manageUsersModal')"><i class="fas fa-user-plus"></i> Add User</button>
+                    <button class="btn btn-secondary" onclick="openModal('addSportModal')"><i class="fas fa-baseball-ball"></i> Add Sport</button>
+                    <button class="btn btn-success" onclick="openModal('addFixtureModal')"><i class="fas fa-calendar-plus"></i> Schedule Match</button>
+                    <button class="btn btn-warning" onclick="generateAdminReport()"><i class="fas fa-file-export"></i> Generate Report</button>
+                </div>
+                
+                <h3 style="margin-top: 2.5rem;"><i class="fas fa-users"></i> User Management</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Role</th>
+                            <th>Sport</th>
+                            <th>Team</th>
+                            <th>Joined</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <!-- Users loaded by JavaScript -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Player Section -->
+            <section id="player" class="content-section">
+                <h2><i class="fas fa-user"></i> Player Dashboard</h2>
+                
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-user-circle"></i> Player Profile</h3>
+                        <div class="stat-item">
+                            <span class="stat-label">Name:</span>
+                            <span class="stat-value" id="playerNameDisplay">John Smith</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Sport:</span>
+                            <span class="stat-value" id="playerSportDisplay">Football</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Team:</span>
+                            <span class="stat-value" id="playerTeamDisplay">Team A</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Position:</span>
+                            <span class="stat-value" id="playerPositionDisplay">Forward</span>
+                        </div>
+                        <button class="btn" style="margin-top: 1rem; width: 100%;" onclick="openModal('editPlayerModal')">
+                            <i class="fas fa-edit"></i> Edit Profile
+                        </button>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-trophy"></i> Performance Stats</h3>
+                        <div class="stat-item">
+                            <span class="stat-label">Matches Played:</span>
+                            <span class="stat-value" id="matchesPlayed">15</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Goals Scored:</span>
+                            <span class="stat-value" id="goalsScored">12</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Assists:</span>
+                            <span class="stat-value" id="assists">8</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Win Rate:</span>
+                            <span class="stat-value" id="winRate">73%</span>
+                        </div>
+                        <div class="performance-chart">
+                            <div class="chart-bar" style="height: 70%;">
+                                <span class="chart-bar-label">Jan</span>
+                            </div>
+                            <div class="chart-bar" style="height: 85%;">
+                                <span class="chart-bar-label">Feb</span>
+                            </div>
+                            <div class="chart-bar" style="height: 60%;">
+                                <span class="chart-bar-label">Mar</span>
+                            </div>
+                            <div class="chart-bar" style="height: 90%;">
+                                <span class="chart-bar-label">Apr</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-calendar-alt"></i> Upcoming Matches</h3>
+                        <div style="max-height: 300px; overflow-y: auto;" id="playerUpcomingMatches">
+                            <!-- Matches loaded by JavaScript -->
+                        </div>
+                        <button class="btn btn-secondary" style="margin-top: 1rem; width: 100%;" onclick="showSection('fixtures')">
+                            <i class="fas fa-calendar"></i> View Full Schedule
+                        </button>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-medal"></i> Recent Achievements</h3>
+                        <div style="max-height: 300px; overflow-y: auto;" id="playerAchievements">
+                            <!-- Achievements loaded by JavaScript -->
+                        </div>
+                        <button class="btn btn-success" style="margin-top: 1rem; width: 100%;" onclick="showSection('results')">
+                            <i class="fas fa-chart-line"></i> View Full Stats
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Coach Section -->
+            <section id="coach" class="content-section">
+                <h2><i class="fas fa-clipboard-list"></i> Coach Dashboard</h2>
+                
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-users"></i> Team Management</h3>
+                        <div class="stat-item">
+                            <span class="stat-label">Total Players:</span>
+                            <span class="stat-value" id="totalPlayers">24</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Active Players:</span>
+                            <span class="stat-value" id="activePlayers">22</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Injured Players:</span>
+                            <span class="stat-value" id="injuredPlayers">2</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Team Rating:</span>
+                            <span class="stat-value" id="teamRating">8.7/10</span>
+                        </div>
+                        <button class="btn" style="margin-top: 1rem; width: 100%;" onclick="openModal('manageTeamModal')">
+                            <i class="fas fa-user-cog"></i> Manage Team
+                        </button>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-calendar-check"></i> Training Schedule</h3>
+                        <div style="max-height: 300px; overflow-y: auto;" id="coachTrainingSchedule">
+                            <!-- Training schedule loaded by JavaScript -->
+                        </div>
+                        <button class="btn btn-secondary" style="margin-top: 1rem; width: 100%;" onclick="openModal('addTrainingModal')">
+                            <i class="fas fa-plus"></i> Add Training
+                        </button>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-chart-bar"></i> Team Performance</h3>
+                        <div class="stat-item">
+                            <span class="stat-label">Matches Won:</span>
+                            <span class="stat-value" id="matchesWon">11</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Matches Lost:</span>
+                            <span class="stat-value" id="matchesLost">4</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Goals For:</span>
+                            <span class="stat-value" id="goalsFor">35</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Goals Against:</span>
+                            <span class="stat-value" id="goalsAgainst">18</span>
+                        </div>
+                        <div class="performance-chart">
+                            <div class="chart-bar" style="height: 60%; background: linear-gradient(to top, #4caf50, #2e7d32);">
+                                <span class="chart-bar-label">W1</span>
+                            </div>
+                            <div class="chart-bar" style="height: 80%; background: linear-gradient(to top, #4caf50, #2e7d32);">
+                                <span class="chart-bar-label">W2</span>
+                            </div>
+                            <div class="chart-bar" style="height: 40%; background: linear-gradient(to top, #f44336, #c62828);">
+                                <span class="chart-bar-label">W3</span>
+                            </div>
+                            <div class="chart-bar" style="height: 90%; background: linear-gradient(to top, #4caf50, #2e7d32);">
+                                <span class="chart-bar-label">W4</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-clipboard"></i> Quick Actions</h3>
+                        <button class="btn" style="margin-bottom: 1rem; width: 100%;" onclick="openModal('selectLineupModal')">
+                            <i class="fas fa-people-arrows"></i> Select Match Lineup
+                        </button>
+                        <button class="btn btn-secondary" style="margin-bottom: 1rem; width: 100%;" onclick="openModal('addStrategyModal')">
+                            <i class="fas fa-chess-board"></i> Add Strategy
+                        </button>
+                        <button class="btn btn-success" style="margin-bottom: 1rem; width: 100%;" onclick="openModal('playerAssessmentModal')">
+                            <i class="fas fa-chart-line"></i> Player Assessment
+                        </button>
+                        <button class="btn btn-warning" style="width: 100%;" onclick="generateCoachReport()">
+                            <i class="fas fa-file-pdf"></i> Generate Team Report
+                        </button>
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 2.5rem;"><i class="fas fa-user-friends"></i> Player Roster</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Player Name</th>
+                            <th>Position</th>
+                            <th>Fitness</th>
+                            <th>Performance</th>
+                            <th>Last Match</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="coachPlayersTable">
+                        <!-- Players loaded by JavaScript -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Sports Section -->
+            <section id="sports" class="content-section">
+                <h2><i class="fas fa-futbol"></i> Sports Category Module</h2>
+                
+                <div style="display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;">
+                    <button class="btn" onclick="filterSports('all')">All Sports</button>
+                    <button class="btn" onclick="filterSports('outdoor')">Outdoor Sports</button>
+                    <button class="btn" onclick="filterSports('indoor')">Indoor Sports</button>
+                    <button class="btn btn-secondary" onclick="openModal('addSportModal')"><i class="fas fa-plus"></i> Add Sport</button>
+                </div>
+                
+                <div class="sports-category-grid" id="sportsCategoryGrid">
+                    <!-- Sports categories loaded by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Fixtures Module -->
+            <section id="fixtures" class="content-section">
+                <h2><i class="fas fa-calendar-alt"></i> Fixtures Module</h2>
+                
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+                    <h3><i class="fas fa-list-alt"></i> Upcoming Matches</h3>
+                    <button class="btn" onclick="openModal('addFixtureModal')"><i class="fas fa-plus"></i> Schedule New Match</button>
+                </div>
+                
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Sport</th>
+                            <th>Teams</th>
+                            <th>Venue</th>
+                            <th>Time</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="fixturesTableBody">
+                        <!-- Fixtures loaded by JavaScript -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Results Module -->
+            <section id="results" class="content-section">
+                <h2><i class="fas fa-medal"></i> Results Module</h2>
+                
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+                    <h3><i class="fas fa-trophy"></i> Match Results</h3>
+                    <button class="btn" onclick="openModal('addResultModal')"><i class="fas fa-plus"></i> Add Result</button>
+                </div>
+                
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Sport</th>
+                            <th>Teams</th>
+                            <th>Score</th>
+                            <th>Winner</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsTableBody">
+                        <!-- Results loaded by JavaScript -->
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals (all modals remain the same) -->
+    <!-- Manage Users Modal -->
+    <div class="modal" id="manageUsersModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-plus"></i> Add New User</h3>
+                <button class="close-modal" onclick="closeModal('manageUsersModal')">&times;</button>
+            </div>
+            <form id="addUserForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="userName">Full Name</label>
+                        <input type="text" id="userName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="userRole">Role</label>
+                        <select id="userRole" required>
+                            <option value="player">Player</option>
+                            <option value="coach">Coach</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="userEmail">Email</label>
+                        <input type="email" id="userEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="userSport">Sport</label>
+                        <input type="text" id="userSport" list="userSportList" placeholder="Type sport name" required>
+                        <datalist id="userSportList">
+                            <option value="Football">
+                            <option value="Cricket">
+                            <option value="Hockey">
+                            <option value="Volleyball">
+                            <option value="Badminton">
+                            <option value="Cycling">
+                            <option value="Baseball">
+                            <option value="Swimming">
+                            <option value="Chess">
+                            <option value="Yoga">
+                        </datalist>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="userTeam">Team</label>
+                        <input type="text" id="userTeam" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="userStatus">Status</label>
+                        <select id="userStatus" required>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                            <option value="pending">Pending</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn">Add User</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Sport Modal -->
+    <div class="modal" id="addSportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-baseball-ball"></i> Add New Sport</h3>
+                <button class="close-modal" onclick="closeModal('addSportModal')">&times;</button>
+            </div>
+            <form id="addSportForm">
+                <div class="form-group">
+                    <label for="sportName">Sport Name</label>
+                    <input type="text" id="sportName" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="sportType">Type</label>
+                        <select id="sportType" required>
+                            <option value="outdoor">Outdoor</option>
+                            <option value="indoor">Indoor</option>
+                            <option value="both">Both</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="sportIcon">Icon Class</label>
+                        <input type="text" id="sportIcon" placeholder="fas fa-futbol" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="sportDescription">Description</label>
+                    <textarea id="sportDescription" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn">Add Sport</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Fixture Modal -->
+    <div class="modal" id="addFixtureModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-calendar-plus"></i> Schedule Match</h3>
+                <button class="close-modal" onclick="closeModal('addFixtureModal')">&times;</button>
+            </div>
+            <form id="addFixtureForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fixtureDate">Date</label>
+                        <input type="date" id="fixtureDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="fixtureTime">Time</label>
+                        <input type="time" id="fixtureTime" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fixtureSport">Sport</label>
+                        <input type="text" id="fixtureSport" list="fixtureSportList" placeholder="Enter sport name" required>
+                        <datalist id="fixtureSportList">
+                            <option value="Football">
+                            <option value="Cricket">
+                            <option value="Hockey">
+                            <option value="Volleyball">
+                            <option value="Badminton">
+                            <option value="Cycling">
+                            <option value="Baseball">
+                            <option value="Swimming">
+                            <option value="Chess">
+                            <option value="Yoga">
+                        </datalist>
+                    </div>
+                    <div class="form-group">
+                        <label for="fixtureVenue">Venue</label>
+                        <input type="text" id="fixtureVenue" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="team1">Team 1</label>
+                        <input type="text" id="team1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="team2">Team 2</label>
+                        <input type="text" id="team2" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="fixtureNotes">Notes</label>
+                    <textarea id="fixtureNotes" rows="2"></textarea>
+                </div>
+                <button type="submit" class="btn">Schedule Match</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Result Modal -->
+    <div class="modal" id="addResultModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-medal"></i> Add Match Result</h3>
+                <button class="close-modal" onclick="closeModal('addResultModal')">&times;</button>
+            </div>
+            <form id="addResultForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="resultDate">Date</label>
+                        <input type="date" id="resultDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="resultSport">Sport</label>
+                        <input type="text" id="resultSport" list="resultSportList" placeholder="Enter sport name" required>
+                        <datalist id="resultSportList">
+                            <option value="Football">
+                            <option value="Cricket">
+                            <option value="Hockey">
+                            <option value="Volleyball">
+                            <option value="Badminton">
+                            <option value="Cycling">
+                            <option value="Baseball">
+                            <option value="Swimming">
+                            <option value="Chess">
+                            <option value="Yoga">
+                        </datalist>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="resultTeam1">Team 1</label>
+                        <input type="text" id="resultTeam1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="resultScore1">Score</label>
+                        <input type="text" id="resultScore1" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="resultTeam2">Team 2</label>
+                        <input type="text" id="resultTeam2" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="resultScore2">Score</label>
+                        <input type="text" id="resultScore2" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="winner">Winner</label>
+                    <select id="winner" required>
+                        <option value="team1">Team 1</option>
+                        <option value="team2">Team 2</option>
+                        <option value="draw">Draw</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="resultNotes">Match Summary</label>
+                    <textarea id="resultNotes" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn">Add Result</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Player Modal -->
+    <div class="modal" id="editPlayerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-edit"></i> Edit Player Profile</h3>
+                <button class="close-modal" onclick="closeModal('editPlayerModal')">&times;</button>
+            </div>
+            <form id="editPlayerForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editPlayerName">Full Name</label>
+                        <input type="text" id="editPlayerName" value="John Smith" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editPlayerPosition">Position</label>
+                        <select id="editPlayerPosition" required>
+                            <option value="forward">Forward</option>
+                            <option value="midfielder">Midfielder</option>
+                            <option value="defender">Defender</option>
+                            <option value="goalkeeper">Goalkeeper</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editPlayerJersey">Jersey Number</label>
+                        <input type="number" id="editPlayerJersey" min="1" max="99" value="10" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editPlayerHeight">Height (cm)</label>
+                        <input type="number" id="editPlayerHeight" min="150" max="220" value="180" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editPlayerWeight">Weight (kg)</label>
+                        <input type="number" id="editPlayerWeight" min="50" max="120" value="75" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editPlayerExperience">Experience (years)</label>
+                        <input type="number" id="editPlayerExperience" min="0" max="30" value="5" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="editPlayerBio">Bio</label>
+                    <textarea id="editPlayerBio" rows="3">Professional football player with 5 years of experience. Specializes in attacking positions.</textarea>
+                </div>
+                <button type="submit" class="btn">Update Profile</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Manage Team Modal -->
+    <div class="modal" id="manageTeamModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-users-cog"></i> Manage Team</h3>
+                <button class="close-modal" onclick="closeModal('manageTeamModal')">&times;</button>
+            </div>
+            <form id="manageTeamForm">
+                <div class="form-group">
+                    <label for="teamName">Team Name</label>
+                    <input type="text" id="teamName" value="Team A" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="teamCaptain">Team Captain</label>
+                        <input type="text" id="teamCaptain" placeholder="Type captain name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="teamViceCaptain">Vice Captain</label>
+                        <input type="text" id="teamViceCaptain" placeholder="Type vice captain name" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="teamStrategy">Team Strategy</label>
+                    <textarea id="teamStrategy" rows="3">Focus on possession and quick counter-attacks. Maintain defensive discipline.</textarea>
+                </div>
+                <button type="submit" class="btn">Update Team</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Training Modal -->
+    <div class="modal" id="addTrainingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-dumbbell"></i> Add Training Session</h3>
+                <button class="close-modal" onclick="closeModal('addTrainingModal')">&times;</button>
+            </div>
+            <form id="addTrainingForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="trainingDate">Date</label>
+                        <input type="date" id="trainingDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="trainingTime">Time</label>
+                        <input type="time" id="trainingTime" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="trainingType">Training Type</label>
+                        <select id="trainingType" required>
+                            <option value="fitness">Fitness</option>
+                            <option value="tactical">Tactical</option>
+                            <option value="technical">Technical</option>
+                            <option value="recovery">Recovery</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="trainingDuration">Duration (hours)</label>
+                        <input type="number" id="trainingDuration" min="0.5" max="4" step="0.5" value="2" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="trainingFocus">Focus Areas</label>
+                    <textarea id="trainingFocus" rows="3" placeholder="e.g., Passing, Shooting, Defensive positioning..."></textarea>
+                </div>
+                <button type="submit" class="btn">Schedule Training</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Select Lineup Modal -->
+    <div class="modal" id="selectLineupModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-people-arrows"></i> Select Match Lineup</h3>
+                <button class="close-modal" onclick="closeModal('selectLineupModal')">&times;</button>
+            </div>
+            <form id="selectLineupForm">
+                <div class="form-group">
+                    <label for="lineupMatch">Select Match</label>
+                    <select id="lineupMatch" required>
+                        <option value="">Choose a match</option>
+                        <option value="match1">Team A vs Team B (Football)</option>
+                        <option value="match2">Team C vs Team D (Hockey)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="formation">Formation</label>
+                    <select id="formation" required>
+                        <option value="4-4-2">4-4-2</option>
+                        <option value="4-3-3">4-3-3</option>
+                        <option value="3-5-2">3-5-2</option>
+                        <option value="4-2-3-1">4-2-3-1</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Starting XI (Enter player names)</label>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;">
+                        <input type="text" placeholder="Player 1" required>
+                        <input type="text" placeholder="Player 2" required>
+                        <input type="text" placeholder="Player 3" required>
+                        <input type="text" placeholder="Player 4" required>
+                        <input type="text" placeholder="Player 5" required>
+                        <input type="text" placeholder="Player 6" required>
+                        <input type="text" placeholder="Player 7" required>
+                        <input type="text" placeholder="Player 8" required>
+                        <input type="text" placeholder="Player 9" required>
+                        <input type="text" placeholder="Player 10" required>
+                        <input type="text" placeholder="Player 11" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="substitutes">Substitutes (comma separated)</label>
+                    <input type="text" id="substitutes" placeholder="e.g., Player12, Player13, Player14">
+                </div>
+                <button type="submit" class="btn">Save Lineup</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Strategy Modal -->
+    <div class="modal" id="addStrategyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-chess-board"></i> Add Team Strategy</h3>
+                <button class="close-modal" onclick="closeModal('addStrategyModal')">&times;</button>
+            </div>
+            <form id="addStrategyForm">
+                <div class="form-group">
+                    <label for="strategyName">Strategy Name</label>
+                    <input type="text" id="strategyName" placeholder="e.g., High Press, Counter Attack" required>
+                </div>
+                <div class="form-group">
+                    <label for="strategyType">Strategy Type</label>
+                    <select id="strategyType" required>
+                        <option value="offensive">Offensive</option>
+                        <option value="defensive">Defensive</option>
+                        <option value="balanced">Balanced</option>
+                        <option value="special">Special Play</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="strategyDescription">Strategy Description</label>
+                    <textarea id="strategyDescription" rows="4" placeholder="Describe the strategy in detail..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="strategyDiagram">Diagram/Notes</label>
+                    <textarea id="strategyDiagram" rows="3" placeholder="Optional: Add formation diagram or special instructions"></textarea>
+                </div>
+                <button type="submit" class="btn">Save Strategy</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Player Assessment Modal -->
+    <div class="modal" id="playerAssessmentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-chart-line"></i> Player Assessment</h3>
+                <button class="close-modal" onclick="closeModal('playerAssessmentModal')">&times;</button>
+            </div>
+            <form id="playerAssessmentForm">
+                <div class="form-group">
+                    <label for="assessPlayer">Select Player</label>
+                    <select id="assessPlayer" required>
+                        <option value="">Choose a player</option>
+                        <option value="player1">John Smith</option>
+                        <option value="player2">Mike Johnson</option>
+                        <option value="player3">Sarah Wilson</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="technicalSkill">Technical Skill (1-10)</label>
+                        <input type="number" id="technicalSkill" min="1" max="10" value="7" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="physicalFitness">Physical Fitness (1-10)</label>
+                        <input type="number" id="physicalFitness" min="1" max="10" value="8" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="tacticalAwareness">Tactical Awareness (1-10)</label>
+                        <input type="number" id="tacticalAwareness" min="1" max="10" value="6" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mentalStrength">Mental Strength (1-10)</label>
+                        <input type="number" id="mentalStrength" min="1" max="10" value="9" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="strengths">Strengths</label>
+                    <textarea id="strengths" rows="2" placeholder="List player's strengths" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="areasForImprovement">Areas for Improvement</label>
+                    <textarea id="areasForImprovement" rows="2" placeholder="Areas that need work" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="overallRating">Overall Rating (1-10)</label>
+                    <input type="number" id="overallRating" min="1" max="10" value="7" required>
+                </div>
+                <button type="submit" class="btn">Save Assessment</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // ==================== DATA MODELS ====================
+        let users = [];
+        let fixtures = [];
+        let results = [];
+        let sports = [];
+        let currentUser = null;
+
+        // Initialize with sample data
+        function initializeData() {
+            users = [
+                { id: 1, name: "John Smith", role: "player", sport: "Football", team: "Team A", email: "john@example.com", status: "active", joined: "2023-01-15" },
+                { id: 2, name: "Sarah Johnson", role: "coach", sport: "Volleyball", team: "Team B", email: "sarah@example.com", status: "active", joined: "2023-02-20" }
+            ];
+
+            fixtures = [
+                { id: 1, date: getFormattedDate(2), sport: "Football", team1: "Team A", team2: "Team B", venue: "Main Stadium", time: "14:00", status: "upcoming" },
+                { id: 2, date: getFormattedDate(3), sport: "Hockey", team1: "Team C", team2: "Team D", venue: "Hockey Field", time: "10:00", status: "upcoming" }
+            ];
+
+            results = [
+                { id: 1, date: getFormattedDate(-1), sport: "Football", team1: "Team A", team2: "Team B", score1: "3", score2: "1", winner: "Team A", summary: "Great match with excellent teamwork" },
+                { id: 2, date: getFormattedDate(-2), sport: "Hockey", team1: "Team C", team2: "Team D", score1: "3", score2: "2", winner: "Team C", summary: "Intense game with great defense" }
+            ];
+
+            sports = [
+                // Outdoor Sports (8)
+                { id: 1, name: "Football", type: "outdoor", icon: "fas fa-futbol", description: "Team sport played with a spherical ball" },
+                { id: 2, name: "Cricket", type: "outdoor", icon: "fas fa-baseball-ball", description: "Bat-and-ball game played between two teams" },
+                { id: 3, name: "Hockey", type: "outdoor", icon: "fas fa-hockey-puck", description: "Team sport played on a field with sticks and a ball" },
+                { id: 4, name: "Cycling", type: "outdoor", icon: "fas fa-bicycle", description: "Riding bicycles for sport, recreation, or competition" },
+                { id: 5, name: "Baseball", type: "outdoor", icon: "fas fa-baseball-ball", description: "Bat-and-ball game with bases" },
+                { id: 6, name: "Swimming", type: "outdoor", icon: "fas fa-swimmer", description: "Individual or team racing sport in water" },
+                { id: 7, name: "Badminton", type: "outdoor", icon: "fas fa-table-tennis", description: "Racquet sport played using racquets" },
+                { id: 8, name: "Volleyball", type: "outdoor", icon: "fas fa-volleyball-ball", description: "Team sport with two teams separated by a net" },
+                // Indoor Sports (4)
+                { id: 9, name: "Chess", type: "indoor", icon: "fas fa-chess", description: "Strategy board game for two players" },
+                { id: 10, name: "Yoga", type: "indoor", icon: "fas fa-spa", description: "Group of physical, mental, and spiritual practices" },
+                { id: 11, name: "Table Tennis", type: "indoor", icon: "fas fa-table-tennis", description: "Fast-paced indoor sport with small balls" },
+                { id: 12, name: "Basketball", type: "indoor", icon: "fas fa-basketball-ball", description: "Team sport played on a rectangular court" }
+            ];
+        }
+
+        function getFormattedDate(daysFromToday) {
+            const date = new Date();
+            date.setDate(date.getDate() + daysFromToday);
+            return date.toISOString().split('T')[0];
+        }
+
+        // ==================== UI INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeData();
+            initializeNavigation();
+            loadHomePage();
+            initializeForms();
+            showSection('home');
+        });
+
+        // ==================== NAVIGATION FUNCTIONS ====================
+        function initializeNavigation() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const sectionId = link.getAttribute('data-section');
+                    
+                    // Special handling for logout
+                    if (sectionId === 'logout') {
+                        logout();
+                        return;
+                    }
+                    
+                    showSection(sectionId);
+                    
+                    // Update active state
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                });
+            });
+            
+            // Hero buttons
+            document.getElementById('registerBtn').addEventListener('click', (e) => {
+                e.preventDefault();
+                showSection('registration');
+            });
+            
+            document.getElementById('loginBtn').addEventListener('click', (e) => {
+                e.preventDefault();
+                showSection('login');
+            });
+        }
+
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show the requested section
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+                
+                // Load data for the section
+                switch(sectionId) {
+                    case 'home':
+                        loadHomePage();
+                        break;
+                    case 'admin':
+                        loadAdminData();
+                        break;
+                    case 'player':
+                        loadPlayerDashboard();
+                        break;
+                    case 'coach':
+                        loadCoachDashboard();
+                        break;
+                    case 'sports':
+                        loadSportsSection();
+                        break;
+                    case 'fixtures':
+                        loadFixtures();
+                        break;
+                    case 'results':
+                        loadResults();
+                        break;
+                }
+            }
+        }
+
+        // ==================== LOGOUT FUNCTION ====================
+        function logout() {
+            if (currentUser) {
+                alert(`Goodbye, ${currentUser.name}! You have been logged out.`);
+                currentUser = null;
+            } else {
+                alert('You are not logged in.');
+            }
+            // Return to home page and set active nav to home
+            showSection('home');
+            // Update active class in navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-section') === 'home') {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // ==================== HOME PAGE FUNCTIONS ====================
+        function loadHomePage() {
+            loadSportsGallery();
+            loadHomeSportsIcons();
+        }
+
+        function loadSportsGallery() {
+            const sportsGallery = document.getElementById('sportsGallery');
+            if (!sportsGallery) return;
+            
+            const galleryImages = [
+                { url: "https://images.unsplash.com/photo-1546519638-68e109498ffc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" },
+                { url: "https://images.unsplash.com/photo-1575361204480-aadea25e6e68?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" },
+                { url: "https://images.unsplash.com/photo-1586165368502-1bad197a6461?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" },
+                { url: "https://images.unsplash.com/photo-1530549387789-4c1017266635?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" },
+                { url: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" },
+                { url: "https://images.unsplash.com/photo-1517649763962-0c623066013b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" }
+            ];
+            
+            sportsGallery.innerHTML = '';
+            
+            galleryImages.forEach((image, index) => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
+                galleryItem.innerHTML = `<img src="${image.url}" alt="Sports Image ${index + 1}">`;
+                galleryItem.addEventListener('click', () => showSection('sports'));
+                sportsGallery.appendChild(galleryItem);
+            });
+        }
+
+        function loadHomeSportsIcons() {
+            const homeSportsGrid = document.getElementById('homeSportsGrid');
+            if (!homeSportsGrid) return;
+            
+            homeSportsGrid.innerHTML = '';
+            
+            sports.forEach((sport, index) => {
+                const iconCard = document.createElement('div');
+                iconCard.className = `sport-icon-card ${sport.type}`;
+                iconCard.innerHTML = `
+                    <i class="${sport.icon} sport-icon"></i>
+                    <div>${sport.name}</div>
+                `;
+                iconCard.addEventListener('click', () => {
+                    showSection('sports');
+                });
+                homeSportsGrid.appendChild(iconCard);
+            });
+        }
+
+        // ==================== ADMIN FUNCTIONS ====================
+        function loadAdminData() {
+            loadUsersTable();
+        }
+
+        function loadUsersTable() {
+            const usersTableBody = document.getElementById('usersTableBody');
+            if (!usersTableBody) return;
+            
+            usersTableBody.innerHTML = '';
+            
+            const displayUsers = users.slice(0, 2);
+            
+            displayUsers.forEach(user => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>#${user.id.toString().padStart(3, '0')}</td>
+                    <td>${user.name}</td>
+                    <td><span class="badge ${user.role === 'admin' ? 'badge-admin' : user.role === 'coach' ? 'badge-coach' : 'badge-player'}">${user.role.charAt(0).toUpperCase() + user.role.slice(1)}</span></td>
+                    <td>${user.sport}</td>
+                    <td>${user.team}</td>
+                    <td>${user.joined}</td>
+                    <td><span class="badge ${user.status === 'active' ? 'badge-active' : user.status === 'inactive' ? 'badge-inactive' : 'badge-pending'}">${user.status}</span></td>
+                    <td class="action-buttons">
+                        <button class="btn" onclick="editUser(${user.id})"><i class="fas fa-edit"></i></button>
+                        <button class="btn btn-danger" onclick="deleteUser(${user.id})"><i class="fas fa-trash"></i></button>
+                    </td>
+                `;
+                usersTableBody.appendChild(row);
+            });
+        }
+
+        // ==================== PLAYER FUNCTIONS ====================
+        function loadPlayerDashboard() {
+            const player = users.find(u => u.role === 'player') || users[0];
+            
+            if (player) {
+                document.getElementById('playerNameDisplay').textContent = player.name;
+                document.getElementById('playerSportDisplay').textContent = player.sport;
+                document.getElementById('playerTeamDisplay').textContent = player.team;
+                
+                loadPlayerUpcomingMatches();
+                loadPlayerAchievements();
+            }
+        }
+
+        function loadPlayerUpcomingMatches() {
+            const container = document.getElementById('playerUpcomingMatches');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            const upcomingFixtures = fixtures.filter(f => f.status === 'upcoming');
+            
+            if (upcomingFixtures.length === 0) {
+                const noMatches = document.createElement('div');
+                noMatches.className = 'stat-item';
+                noMatches.innerHTML = `<span class="stat-label">No upcoming matches scheduled</span>`;
+                container.appendChild(noMatches);
+                return;
+            }
+            
+            upcomingFixtures.forEach(fixture => {
+                const matchItem = document.createElement('div');
+                matchItem.className = 'stat-item';
+                matchItem.style.flexDirection = 'column';
+                matchItem.style.alignItems = 'flex-start';
+                matchItem.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; width: 100%;">
+                        <strong>${fixture.team1} vs ${fixture.team2}</strong>
+                        <span class="badge badge-player">${fixture.date}</span>
+                    </div>
+                    <small style="color: #666;">${fixture.sport} | ${fixture.time} | ${fixture.venue}</small>
+                `;
+                container.appendChild(matchItem);
+            });
+        }
+
+        function loadPlayerAchievements() {
+            const container = document.getElementById('playerAchievements');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            const achievements = [
+                { title: "Player of the Match", icon: "fas fa-trophy", color: "gold", date: "April 20" },
+                { title: "Top Scorer Award", icon: "fas fa-star", color: "#4caf50", date: "Month of April" },
+                { title: "Most Improved Player", icon: "fas fa-award", color: "#ff9800", date: "Quarter 1, 2024" }
+            ];
+            
+            achievements.forEach(achievement => {
+                const achievementItem = document.createElement('div');
+                achievementItem.className = 'stat-item';
+                achievementItem.style.flexDirection = 'column';
+                achievementItem.style.alignItems = 'flex-start';
+                achievementItem.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <i class="${achievement.icon}" style="color: ${achievement.color};"></i>
+                        <strong>${achievement.title}</strong>
+                    </div>
+                    <small style="color: #666;">${achievement.date}</small>
+                `;
+                container.appendChild(achievementItem);
+            });
+        }
+
+        // ==================== COACH FUNCTIONS ====================
+        function loadCoachDashboard() {
+            const coach = users.find(u => u.role === 'coach') || users[1];
+            
+            if (coach) {
+                loadCoachTrainingSchedule();
+                loadCoachPlayerRoster();
+            }
+        }
+
+        function loadCoachTrainingSchedule() {
+            const container = document.getElementById('coachTrainingSchedule');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            const trainings = [
+                { title: "Morning Training", date: "Today", time: "7:00 AM - 9:00 AM", venue: "Main Field" },
+                { title: "Tactical Session", date: "Tomorrow", time: "4:00 PM - 6:00 PM", venue: "Training Hall" },
+                { title: "Fitness Assessment", date: getFormattedDate(3), time: "10:00 AM - 12:00 PM", venue: "Gym" }
+            ];
+            
+            trainings.forEach(training => {
+                const trainingItem = document.createElement('div');
+                trainingItem.className = 'stat-item';
+                trainingItem.style.flexDirection = 'column';
+                trainingItem.style.alignItems = 'flex-start';
+                trainingItem.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; width: 100%;">
+                        <strong>${training.title}</strong>
+                        <span class="badge badge-coach">${training.date}</span>
+                    </div>
+                    <small style="color: #666;">${training.time} | ${training.venue}</small>
+                `;
+                container.appendChild(trainingItem);
+            });
+        }
+
+        function loadCoachPlayerRoster() {
+            const tableBody = document.getElementById('coachPlayersTable');
+            if (!tableBody) return;
+            
+            tableBody.innerHTML = '';
+            
+            const teamPlayers = users.filter(u => u.role === 'player');
+            
+            if (teamPlayers.length === 0) {
+                const row = document.createElement('tr');
+                row.innerHTML = `<td colspan="6" style="text-align: center; padding: 2rem; color: #666;">No players found</td>`;
+                tableBody.appendChild(row);
+                return;
+            }
+            
+            teamPlayers.forEach(player => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${player.name}</td>
+                    <td>${getRandomPosition()}</td>
+                    <td><span style="color: ${getRandomFitnessColor()}; font-weight: 600;">${getRandomFitness()}</span></td>
+                    <td>${getRandomPerformance()}/10</td>
+                    <td>${getRandomPerformance()}/10</td>
+                    <td class="action-buttons">
+                        <button class="btn" onclick="viewPlayerDetails(${player.id})"><i class="fas fa-eye"></i></button>
+                        <button class="btn btn-secondary" onclick="assessPlayer(${player.id})"><i class="fas fa-chart-line"></i></button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        // ==================== SPORTS SECTION FUNCTIONS ====================
+        function loadSportsSection() {
+            loadSportsCategories();
+        }
+
+        function loadSportsCategories() {
+            const container = document.getElementById('sportsCategoryGrid');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            sports.forEach(sport => {
+                const categoryCard = document.createElement('div');
+                categoryCard.className = 'category-card';
+                categoryCard.innerHTML = `
+                    <i class="${sport.icon}"></i>
+                    <h4>${sport.name}</h4>
+                    <p>${sport.description}</p>
+                    <small style="color: ${sport.type === 'outdoor' ? 'var(--outdoor)' : sport.type === 'indoor' ? 'var(--indoor)' : 'var(--primary)'};">${sport.type}</small>
+                `;
+                container.appendChild(categoryCard);
+            });
+        }
+
+        function filterSports(type) {
+            const container = document.getElementById('sportsCategoryGrid');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            let filteredSports = sports;
+            if (type !== 'all') {
+                filteredSports = sports.filter(sport => sport.type === type);
+            }
+            
+            filteredSports.forEach(sport => {
+                const categoryCard = document.createElement('div');
+                categoryCard.className = 'category-card';
+                categoryCard.innerHTML = `
+                    <i class="${sport.icon}"></i>
+                    <h4>${sport.name}</h4>
+                    <p>${sport.description}</p>
+                    <small style="color: ${sport.type === 'outdoor' ? 'var(--outdoor)' : sport.type === 'indoor' ? 'var(--indoor)' : 'var(--primary)'};">${sport.type}</small>
+                `;
+                container.appendChild(categoryCard);
+            });
+        }
+
+        // ==================== FIXTURES FUNCTIONS ====================
+        function loadFixtures() {
+            const tableBody = document.getElementById('fixturesTableBody');
+            if (!tableBody) return;
+            
+            tableBody.innerHTML = '';
+            
+            if (fixtures.length === 0) {
+                const row = document.createElement('tr');
+                row.innerHTML = `<td colspan="6" style="text-align: center; padding: 2rem; color: #666;">No fixtures scheduled</td>`;
+                tableBody.appendChild(row);
+                return;
+            }
+            
+            fixtures.forEach(fixture => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${fixture.date}</td>
+                    <td>${fixture.sport}</td>
+                    <td><span class="team-badge">A</span> ${fixture.team1} vs <span class="team-badge">B</span> ${fixture.team2}</td>
+                    <td>${fixture.venue}</td>
+                    <td>${fixture.time}</td>
+                    <td class="action-buttons">
+                        <button class="btn" onclick="editFixture(${fixture.id})"><i class="fas fa-edit"></i></button>
+                        <button class="btn btn-danger" onclick="deleteFixture(${fixture.id})"><i class="fas fa-trash"></i></button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        // ==================== RESULTS FUNCTIONS ====================
+        function loadResults() {
+            const tableBody = document.getElementById('resultsTableBody');
+            if (!tableBody) return;
+            
+            tableBody.innerHTML = '';
+            
+            if (results.length === 0) {
+                const row = document.createElement('tr');
+                row.innerHTML = `<td colspan="6" style="text-align: center; padding: 2rem; color: #666;">No results available</td>`;
+                tableBody.appendChild(row);
+                return;
+            }
+            
+            results.forEach(result => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${result.date}</td>
+                    <td>${result.sport}</td>
+                    <td><span class="team-badge">A</span> ${result.team1} vs <span class="team-badge">B</span> ${result.team2}</td>
+                    <td>${result.score1} - ${result.score2}</td>
+                    <td><span class="team-badge">${result.winner === result.team1 ? 'A' : result.winner === result.team2 ? 'B' : 'D'}</span> ${result.winner}</td>
+                    <td class="action-buttons">
+                        <button class="btn" onclick="editResult(${result.id})"><i class="fas fa-edit"></i></button>
+                        <button class="btn btn-danger" onclick="deleteResult(${result.id})"><i class="fas fa-trash"></i></button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        // ==================== FORM HANDLERS ====================
+        function initializeForms() {
+            document.getElementById('registrationForm').addEventListener('submit', handleRegistration);
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            document.getElementById('goToRegister').addEventListener('click', (e) => {
+                e.preventDefault();
+                showSection('registration');
+            });
+            
+            document.querySelectorAll('.role-option').forEach(option => {
+                option.addEventListener('click', () => {
+                    document.querySelectorAll('.role-option').forEach(opt => opt.classList.remove('active'));
+                    option.classList.add('active');
+                });
+            });
+            
+            document.getElementById('addUserForm').addEventListener('submit', handleAddUser);
+            document.getElementById('addSportForm').addEventListener('submit', handleAddSport);
+            document.getElementById('addFixtureForm').addEventListener('submit', handleAddFixture);
+            document.getElementById('addResultForm').addEventListener('submit', handleAddResult);
+            document.getElementById('editPlayerForm').addEventListener('submit', handleEditPlayer);
+            document.getElementById('manageTeamForm').addEventListener('submit', handleManageTeam);
+            document.getElementById('addTrainingForm').addEventListener('submit', handleAddTraining);
+            document.getElementById('selectLineupForm').addEventListener('submit', handleSelectLineup);
+            document.getElementById('addStrategyForm').addEventListener('submit', handleAddStrategy);
+            document.getElementById('playerAssessmentForm').addEventListener('submit', handlePlayerAssessment);
+        }
+
+        function handleRegistration(e) {
+            e.preventDefault();
+            
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            const newUser = {
+                id: users.length > 0 ? Math.max(...users.map(u => u.id)) + 1 : 1,
+                name: document.getElementById('fullName').value,
+                role: document.getElementById('regRole').value,
+                sport: document.getElementById('sport').value,
+                team: document.getElementById('regRole').value === 'player' ? 'Team ' + String.fromCharCode(65 + Math.floor(Math.random() * 5)) : '-',
+                email: document.getElementById('email').value,
+                age: document.getElementById('age').value,
+                status: 'pending',
+                joined: new Date().toISOString().split('T')[0]
+            };
+            
+            users.push(newUser);
+            
+            alert(`Registration successful, ${newUser.name}! You are registered as a ${newUser.role}. You can now login with your credentials.`);
+            
+            e.target.reset();
+            showSection('login');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('loginPassword').value;
+            const activeRole = document.querySelector('.role-option.active').getAttribute('data-role');
+            
+            const user = users.find(u => 
+                (u.email === username || u.name === username) && 
+                u.role === activeRole
+            );
+            
+            if (user || (username && password)) {
+                currentUser = user || { name: username, role: activeRole };
+                
+                alert(`Welcome ${currentUser.name}! Logged in as ${activeRole}. Redirecting to dashboard...`);
+                
+                if (activeRole === 'admin') {
+                    showSection('admin');
+                } else if (activeRole === 'coach') {
+                    showSection('coach');
+                } else {
+                    showSection('player');
+                }
+                
+                e.target.reset();
+            } else {
+                alert('Invalid credentials. Please try again.');
+            }
+        }
+
+        function handleAddUser(e) {
+            e.preventDefault();
+            
+            const newUser = {
+                id: users.length > 0 ? Math.max(...users.map(u => u.id)) + 1 : 1,
+                name: document.getElementById('userName').value,
+                role: document.getElementById('userRole').value,
+                sport: document.getElementById('userSport').value,
+                team: document.getElementById('userTeam').value,
+                email: document.getElementById('userEmail').value,
+                status: document.getElementById('userStatus').value,
+                joined: new Date().toISOString().split('T')[0]
+            };
+            
+            users.push(newUser);
+            loadUsersTable();
+            
+            closeModal('manageUsersModal');
+            alert('User added successfully!');
+            e.target.reset();
+        }
+
+        function handleAddSport(e) {
+            e.preventDefault();
+            
+            const newSport = {
+                id: sports.length > 0 ? Math.max(...sports.map(s => s.id)) + 1 : 1,
+                name: document.getElementById('sportName').value,
+                type: document.getElementById('sportType').value,
+                icon: document.getElementById('sportIcon').value,
+                description: document.getElementById('sportDescription').value
+            };
+            
+            sports.push(newSport);
+            loadSportsCategories();
+            loadHomeSportsIcons();
+            
+            closeModal('addSportModal');
+            alert('Sport added successfully!');
+            e.target.reset();
+        }
+
+        function handleAddFixture(e) {
+            e.preventDefault();
+            
+            const newFixture = {
+                id: fixtures.length > 0 ? Math.max(...fixtures.map(f => f.id)) + 1 : 1,
+                date: document.getElementById('fixtureDate').value,
+                time: document.getElementById('fixtureTime').value,
+                sport: document.getElementById('fixtureSport').value,
+                venue: document.getElementById('fixtureVenue').value,
+                team1: document.getElementById('team1').value,
+                team2: document.getElementById('team2').value,
+                status: 'upcoming'
+            };
+            
+            fixtures.push(newFixture);
+            loadFixtures();
+            
+            closeModal('addFixtureModal');
+            alert('Match scheduled successfully!');
+            e.target.reset();
+        }
+
+        function handleAddResult(e) {
+            e.preventDefault();
+            
+            const winner = document.getElementById('winner').value;
+            const team1 = document.getElementById('resultTeam1').value;
+            const team2 = document.getElementById('resultTeam2').value;
+            
+            const newResult = {
+                id: results.length > 0 ? Math.max(...results.map(r => r.id)) + 1 : 1,
+                date: document.getElementById('resultDate').value,
+                sport: document.getElementById('resultSport').value,
+                team1: team1,
+                team2: team2,
+                score1: document.getElementById('resultScore1').value,
+                score2: document.getElementById('resultScore2').value,
+                winner: winner === 'team1' ? team1 : winner === 'team2' ? team2 : 'Draw',
+                summary: document.getElementById('resultNotes').value
+            };
+            
+            results.push(newResult);
+            loadResults();
+            
+            closeModal('addResultModal');
+            alert('Result added successfully!');
+            e.target.reset();
+        }
+
+        function handleEditPlayer(e) {
+            e.preventDefault();
+            
+            const playerName = document.getElementById('editPlayerName').value;
+            document.getElementById('playerNameDisplay').textContent = playerName;
+            document.getElementById('playerPositionDisplay').textContent = document.getElementById('editPlayerPosition').value;
+            
+            closeModal('editPlayerModal');
+            alert('Player profile updated successfully!');
+            e.target.reset();
+        }
+
+        function handleManageTeam(e) {
+            e.preventDefault();
+            
+            const teamName = document.getElementById('teamName').value;
+            const captain = document.getElementById('teamCaptain').value;
+            const viceCaptain = document.getElementById('teamViceCaptain').value;
+            
+            closeModal('manageTeamModal');
+            alert(`Team information updated successfully!\n\nTeam: ${teamName}\nCaptain: ${captain}\nVice Captain: ${viceCaptain}`);
+            e.target.reset();
+        }
+
+        function handleAddTraining(e) {
+            e.preventDefault();
+            
+            closeModal('addTrainingModal');
+            alert('Training session scheduled successfully!');
+            e.target.reset();
+        }
+
+        function handleSelectLineup(e) {
+            e.preventDefault();
+            
+            closeModal('selectLineupModal');
+            alert('Match lineup saved successfully!');
+            e.target.reset();
+        }
+
+        function handleAddStrategy(e) {
+            e.preventDefault();
+            
+            const strategyName = document.getElementById('strategyName').value;
+            closeModal('addStrategyModal');
+            alert(`Strategy "${strategyName}" added successfully!`);
+            e.target.reset();
+        }
+
+        function handlePlayerAssessment(e) {
+            e.preventDefault();
+            
+            const player = document.getElementById('assessPlayer').value;
+            closeModal('playerAssessmentModal');
+            alert('Player assessment saved successfully!');
+            e.target.reset();
+        }
+
+        // ==================== ACTION FUNCTIONS ====================
+        function editUser(userId) {
+            const user = users.find(u => u.id === userId);
+            if (user) {
+                alert(`Editing user: ${user.name}\n\nIn a real application, this would open an edit form.`);
+            }
+        }
+
+        function deleteUser(userId) {
+            if (confirm('Are you sure you want to delete this user?')) {
+                users = users.filter(u => u.id !== userId);
+                loadUsersTable();
+                alert('User deleted successfully!');
+            }
+        }
+
+        function editFixture(fixtureId) {
+            const fixture = fixtures.find(f => f.id === fixtureId);
+            if (fixture) {
+                alert(`Editing fixture: ${fixture.team1} vs ${fixture.team2}\n\nIn a real application, this would open an edit form.`);
+            }
+        }
+
+        function deleteFixture(fixtureId) {
+            if (confirm('Are you sure you want to delete this fixture?')) {
+                fixtures = fixtures.filter(f => f.id !== fixtureId);
+                loadFixtures();
+                alert('Fixture deleted successfully!');
+            }
+        }
+
+        function editResult(resultId) {
+            const result = results.find(r => r.id === resultId);
+            if (result) {
+                alert(`Editing result: ${result.team1} vs ${result.team2}\n\nIn a real application, this would open an edit form.`);
+            }
+        }
+
+        function deleteResult(resultId) {
+            if (confirm('Are you sure you want to delete this result?')) {
+                results = results.filter(r => r.id !== resultId);
+                loadResults();
+                alert('Result deleted successfully!');
+            }
+        }
+
+        function viewPlayerDetails(playerId) {
+            const player = users.find(u => u.id === playerId);
+            if (player) {
+                alert(`Player Details:\n\nName: ${player.name}\nSport: ${player.sport}\nTeam: ${player.team}\nEmail: ${player.email}\nStatus: ${player.status}`);
+            }
+        }
+
+        function assessPlayer(playerId) {
+            alert(`Assessing player performance for ID: ${playerId}\n\nIn a real application, this would open a player assessment form.`);
+        }
+
+        function generateAdminReport() {
+            alert('Generating comprehensive system report...\n\nThis would include user statistics, sports categories, fixtures, and results.');
+        }
+
+        function generateCoachReport() {
+            alert('Generating comprehensive team report...\n\nThis would include player statistics, match analysis, training schedules, and recommendations.');
+        }
+
+        // ==================== MODAL FUNCTIONS ====================
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        // ==================== HELPER FUNCTIONS ====================
+        function getRandomPosition() {
+            const positions = ['Forward', 'Midfielder', 'Defender', 'Goalkeeper', 'Center', 'Guard', 'Setter', 'Spiker'];
+            return positions[Math.floor(Math.random() * positions.length)];
+        }
+
+        function getRandomFitness() {
+            const fitnessLevels = ['Excellent', 'Good', 'Fair', 'Needs Improvement'];
+            return fitnessLevels[Math.floor(Math.random() * fitnessLevels.length)];
+        }
+
+        function getRandomFitnessColor() {
+            const colors = ['#4caf50', '#8bc34a', '#ff9800', '#f44336'];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        function getRandomPerformance() {
+            return (Math.random() * 2 + 8).toFixed(1);
+        }
+    </script>
+</body>
+</html>
